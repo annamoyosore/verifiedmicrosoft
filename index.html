@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Welcome</title>
+<title>Welcome Portal</title>
 
 <style>
 * {
@@ -13,67 +13,125 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
-  background: url("background.jpg") center center / cover no-repeat;
+  min-height: 100dvh;
+
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
+
+  overflow: hidden;
 }
 
+/* Fixed background */
+.background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  background-image: url("background.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  z-index: -2;
+}
+
+/* Dark overlay */
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.35);
+  background: rgba(0, 0, 0, 0.25);
+  z-index: -1;
 }
 
+/* Bottom content */
 .container {
-  position: relative;
-  z-index: 1;
   width: 90%;
   max-width: 420px;
+
   text-align: center;
+
   padding: 30px;
+  padding-bottom: 12vh;
+
+  margin: 0 auto;
 }
 
+/* Short note */
 .note {
   color: white;
   font-size: 17px;
   line-height: 1.5;
+
   margin-bottom: 22px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
 }
 
+/* Continue button */
 .continue-btn {
   width: 100%;
   padding: 16px;
+
   border: none;
   border-radius: 6px;
+
   background: #6264a7;
   color: white;
+
   font-size: 18px;
   font-weight: bold;
+
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .continue-btn:hover {
   background: #50528d;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    padding: 22px;
+    padding-bottom: 10vh;
+  }
+
+  .note {
+    font-size: 16px;
+  }
+
+  .continue-btn {
+    padding: 15px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="background"></div>
 <div class="overlay"></div>
 
 <div class="container">
 
   <p class="note">
-    Welcome! Click below to continue to your destination.
+    Welcome! Click below to continue.
   </p>
 
-  <button class="continue-btn"
-          onclick="continueToDestination()">
+  <button
+    class="continue-btn"
+    onclick="continueToDestination()">
     Continue
   </button>
 
