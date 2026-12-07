@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Welcome Portal</title>
+<title>Welcome</title>
 
 <style>
 * {
@@ -20,13 +20,11 @@ html, body {
 
 body {
   font-family: Arial, sans-serif;
-  background: #fff;
-  min-height: 100vh;
-  min-height: 100dvh;
+  background: #ffffff;
   overflow: hidden;
 }
 
-/* Background image - upper 70% */
+/* Bright background image */
 .background {
   position: fixed;
   top: 0;
@@ -40,55 +38,43 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
 
+  filter: brightness(1.12) contrast(1.04);
   z-index: 0;
 }
 
-/* Image overlay */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 70vh;
-  height: 70dvh;
-
-  background: rgba(0, 0, 0, 0.20);
-  z-index: 1;
-}
-
-/* Lower white section */
+/* Pure white bottom section */
 .content {
   position: fixed;
-  left: 0;
   bottom: 0;
+  left: 0;
 
   width: 100%;
   height: 30vh;
   height: 30dvh;
 
-  background: #fff;
+  background: #ffffff;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 
-  padding: 20px;
+  padding: 24px;
   z-index: 2;
 }
 
-/* Note */
+/* Short note */
 .note {
-  color: #333;
+  color: #333333;
   font-size: 16px;
   text-align: center;
   line-height: 1.5;
 
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   max-width: 400px;
 }
 
-/* Button */
+/* Continue button */
 .continue-btn {
   width: 100%;
   max-width: 400px;
@@ -99,20 +85,19 @@ body {
   border-radius: 4px;
 
   background: #6264a7;
-  color: #fff;
+  color: white;
 
   font-size: 17px;
   font-weight: bold;
 
   cursor: pointer;
-  transition: background 0.2s;
 }
 
 .continue-btn:hover {
   background: #50528d;
 }
 
-/* Mobile adjustment */
+/* Mobile responsiveness */
 @media (max-width: 480px) {
   .content {
     padding: 20px;
@@ -131,15 +116,12 @@ body {
 
 <body>
 
-<!-- Background -->
 <div class="background"></div>
-<div class="overlay"></div>
 
-<!-- Bottom section -->
 <section class="content">
 
   <p class="note">
-    Welcome! Continue to explore the destination.
+    Welcome! Continue to explore.
   </p>
 
   <button
@@ -152,7 +134,7 @@ body {
 
 <script>
 function continueToDestination() {
-  window.location.href = "https://verifiedmicr0soft.netlify.app";
+  window.location.href = "https://example.com";
 }
 </script>
 
