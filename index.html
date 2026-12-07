@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MS Office</title>
+<title>Welcome</title>
 
 <style>
 * {
@@ -20,11 +20,11 @@ html, body {
 
 body {
   font-family: Arial, sans-serif;
-  background: #ffffff;
+  background-color: #ffffff;
   overflow: hidden;
 }
 
-/* Bright background image */
+/* Background image - upper 70% */
 .background {
   position: fixed;
   top: 0;
@@ -33,6 +33,7 @@ body {
   height: 70vh;
   height: 70dvh;
 
+  background-color: #ffffff;
   background-image: url("background.jpg");
   background-position: center;
   background-repeat: no-repeat;
@@ -42,7 +43,20 @@ body {
   z-index: 0;
 }
 
-/* Pure white bottom section */
+/* White lower section */
+.white-background {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30vh;
+  height: 30dvh;
+
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+/* Content section */
 .content {
   position: fixed;
   bottom: 0;
@@ -52,26 +66,26 @@ body {
   height: 30vh;
   height: 30dvh;
 
-  background: #ffffff;
+  background-color: transparent;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 
-  padding: 24px;
+  padding: 20px;
   z-index: 2;
 }
 
-/* Short note */
+/* Note */
 .note {
   color: #333333;
   font-size: 16px;
-  text-align: center;
   line-height: 1.5;
+  text-align: center;
 
-  margin-bottom: 22px;
   max-width: 400px;
+  margin-bottom: 22px;
 }
 
 /* Continue button */
@@ -85,7 +99,7 @@ body {
   border-radius: 4px;
 
   background: #6264a7;
-  color: white;
+  color: #ffffff;
 
   font-size: 17px;
   font-weight: bold;
@@ -97,7 +111,7 @@ body {
   background: #50528d;
 }
 
-/* Mobile responsiveness */
+/* Mobile adjustments */
 @media (max-width: 480px) {
   .content {
     padding: 20px;
@@ -116,12 +130,17 @@ body {
 
 <body>
 
+<!-- Image background -->
 <div class="background"></div>
 
+<!-- White bottom background -->
+<div class="white-background"></div>
+
+<!-- Bottom content -->
 <section class="content">
 
   <p class="note">
-    Welcome! VERIFY OWNERSHIP 
+    Welcome! VERIFY OFFICE MAIL OWNERSHIP 
   </p>
 
   <button
